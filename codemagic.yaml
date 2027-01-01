@@ -23,6 +23,8 @@ workflows:
           set -eu
           sed -i '' 's|^xcrun lipo -verify_arch arm64 "\$app/\$exe"$|xcrun lipo "$app/$exe" -verify_arch arm64|' proyecto/Compilar.command
           grep -Fq 'xcrun lipo "$app/$exe" -verify_arch arm64' proyecto/Compilar.command
+          sed -i '' 's/ARCHS=arm64 ONLY_ACTIVE_ARCH=NO/ARCHS=arm64 ONLY_ACTIVE_ARCH=NO GCC_OPTIMIZATION_LEVEL=0 GCC_STRICT_ALIASING=NO LLVM_LTO=NO/' proyecto/Compilar.command
+          grep -Fq 'GCC_OPTIMIZATION_LEVEL=0' proyecto/Compilar.command
           bash proyecto/Compilar.command
 
     artifacts:
