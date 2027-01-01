@@ -12,9 +12,16 @@ workflows:
           cat bbp.part* > proyecto.zip
           echo "8c5f891a417a4e06ecc51120dffaccfe1e34750069fa2b41c4541926341127ff  proyecto.zip" | shasum -a 256 -c -
           unzip -q proyecto.zip -d proyecto
+
+      - name: Corregir compatibilidad ARM64
+        script: |
+          set -eu
+          find proyecto -type f \( -name "project.pbxproj" -o -name "*.xcconfig" -o -name "*.command" \) -exec sed -i '' 's/-mno-thumb//g' {} +
+
       - name: Compilar para iPhone
         script: |
           bash proyecto/Compilar.command
+
     artifacts:
       - proyecto/BBP-build-*/*.ipa
       - proyecto/BBP-build-*/compilacion.log
