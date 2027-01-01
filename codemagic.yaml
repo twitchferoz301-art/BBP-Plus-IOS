@@ -20,6 +20,9 @@ workflows:
 
       - name: Compilar para iPhone
         script: |
+          set -eu
+          sed -i '' 's|^xcrun lipo -verify_arch arm64 "\$app/\$exe"$|xcrun lipo "$app/$exe" -verify_arch arm64|' proyecto/Compilar.command
+          grep -Fq 'xcrun lipo "$app/$exe" -verify_arch arm64' proyecto/Compilar.command
           bash proyecto/Compilar.command
 
     artifacts:
