@@ -1,0 +1,20 @@
+workflows:
+  bbp-ios:
+    name: BBP iPhone sin firma
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Preparar proyecto Xcode
+        script: |
+          set -eu
+          cat bbp.part* > proyecto.zip
+          echo "8c5f891a417a4e06ecc51120dffaccfe1e34750069fa2b41c4541926341127ff  proyecto.zip" | shasum -a 256 -c -
+          unzip -q proyecto.zip -d proyecto
+      - name: Compilar para iPhone
+        script: |
+          bash proyecto/Compilar.command
+    artifacts:
+      - proyecto/BBP-build-*/*.ipa
+      - proyecto/BBP-build-*/compilacion.log
